@@ -406,7 +406,6 @@ textarea:focus {
 
 .summary strong { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .summary > span { white-space: nowrap; }
-.summary > span:first-child { white-space: normal; }
 .sum-ok strong { color: var(--ok); }
 .sum-bad strong { color: var(--bad); }
 .sum-dup strong { color: var(--dup); }
