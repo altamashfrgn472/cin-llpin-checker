@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIN &amp; LLPIN Checker · FileSure</title>
+<meta name="description" content="Paste a list of CINs and LLPINs. Each one is checked against the MCA format and decoded field by field, with the exact problem named when something is wrong.">
+<meta name="theme-color" content="#f7f5f0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181d'/%3E%3Cpath d='M18 33.5l9.5 9.5L46 24' fill='none' stroke='%23f7f5f0' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#list-input">Skip to the input</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="./" aria-label="FileSure home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>
+      </span>
+      <span class="brand-name">FileSure</span>
+    </a>
+    <span class="brand-div" aria-hidden="true"></span>
+    <span class="brand-tool">CIN &amp; LLPIN Checker</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="intro">
+      <p class="eyebrow">Company identity, checked</p>
+      <h1>Check a CIN or LLPIN before you rely on it.</h1>
+      <p class="lede">
+        Paste your list, one number per line. Every entry is checked against the MCA format and
+        broken down field by field. When something is wrong, the page names the part that failed
+        and why, in plain English.
+      </p>
+      <ul class="checks" aria-label="What is checked">
+        <li>Length</li>
+        <li>Character classes</li>
+        <li>State and ROC code</li>
+        <li>Year of incorporation</li>
+        <li>Company type code</li>
+        <li>Duplicates</li>
+      </ul>
+    </section>
+
+    <section class="checker" aria-label="CIN and LLPIN checker">
+
+      <form class="panel input-panel" id="check-form" novalidate>
+        <div class="field-head">
+          <label for="list-input">CINs and LLPINs</label>
+          <span class="hint" id="input-hint">One per line. Commas, extra spaces and a leading <code>CIN:</code> are handled.</span>
+        </div>
+
+        <textarea id="list-input" name="list" spellcheck="false" autocomplete="off" autocapitalize="characters"
+          aria-describedby="input-hint input-help" rows="10"
+          placeholder="U74900DL2015PTC282029&#10;L85110KA1981PLC013115&#10;AAB-1234"></textarea>
+
+        <div class="toolbar">
+          <button class="btn btn-primary" type="submit" id="run">
+            Check list
+            <kbd class="kbd" aria-hidden="true">⌘↵</kbd>
+          </button>
+          <button class="btn btn-quiet" type="button" id="clear">Clear</button>
+          <p class="input-help" id="input-help">Nothing leaves your browser. The check runs on this page.</p>
+        </div>
+
+        <div class="samples">
+          <span class="samples-label">Samples</span>
+          <div class="chips" id="samples">
+            <button type="button" class="chip" data-sample="L85110KA1981PLC013115" title="Listed public company">L85110KA1981PLC013115</button>
+            <button type="button" class="chip" data-sample="U72900KA2008PTC046374" title="Unlisted private company">U72900KA2008PTC046374</button>
+            <button type="button" class="chip" data-sample="U15549PN1992FTC065522" title="Subsidiary of a foreign company">U15549PN1992FTC065522</button>
+            <button type="button" class="chip" data-sample="AAB-1234" title="LLPIN, older hyphenated form">AAB-1234</button>
+            <button type="button" class="chip chip-bad" data-sample="U74900DL2015PVT282029" title="A deliberately broken entry">U74900DL2015PVT282029</button>
+          </div>
+        </div>
+      </form>
+
+      <section class="panel results-panel" aria-labelledby="results-title">
+        <div class="results-head">
+          <h2 id="results-title">Results</h2>
+          <button class="btn btn-quiet btn-sm" type="button" id="copy" disabled>Copy report</button>
+        </div>
+
+        <p class="summary" id="summary" role="status" aria-live="polite">
+          Nothing checked yet.
+        </p>
+
+        <div class="empty" id="empty">
+          <p class="empty-title">Paste a list to start</p>
+          <p class="empty-body">Add a CIN or LLPIN on the left, or pick a sample to see how a result reads.</p>
+        </div>
+
+        <ol class="results" id="results"></ol>
+
+        <p class="results-note" id="results-note" hidden>
+          Format only. This page does not query MCA, so it cannot confirm that a company exists,
+          is active, or still matches the code.
+        </p>
+      </section>
+
+    </section>
+
+    <section class="explain" aria-labelledby="anatomy-title">
+      <h2 id="anatomy-title">How a CIN is built</h2>
+      <p class="explain-lede">
+        A CIN is 21 characters in six parts. Read left to right, it tells you where a company
+        was registered, when, what kind of company it is, and whether it was listed at the time
+        the number was issued.
+      </p>
+
+      <div class="anatomy" role="img" aria-label="CIN L85110KA1981PLC013115 broken into listing status, industry code, state, year, company type and registration number">
+        <div class="seg seg-listing"><b>L</b><span>Listing</span></div>
+        <div class="seg seg-industry"><b>85110</b><span>Industry</span></div>
+        <div class="seg seg-state"><b>KA</b><span>State</span></div>
+        <div class="seg seg-year"><b>1981</b><span>Year</span></div>
+        <div class="seg seg-type"><b>PLC</b><span>Type</span></div>
+        <div class="seg seg-reg"><b>013115</b><span>Registration</span></div>
+      </div>
+
+      <dl class="anatomy-notes">
+        <div><dt>Listing</dt><dd><code>L</code> listed, <code>U</code> unlisted, as at the date of issue.</dd></div>
+        <div><dt>Industry</dt><dd>Five digits from the NIC code declared at incorporation. It is history, not a description of what the company does today.</dd></div>
+        <div><dt>State</dt><dd>Two letters for the state and ROC of the registered office. A few states carry more than one code, such as <code>MH</code> and <code>PN</code> in Maharashtra.</dd></div>
+        <div><dt>Year</dt><dd>The calendar year of incorporation.</dd></div>
+        <div><dt>Type</dt><dd>Three letters for the kind of company: <code>PTC</code>, <code>PLC</code>, <code>OPC</code> and the rest.</dd></div>
+        <div><dt>Registration</dt><dd>The six-digit serial the ROC gave the company, unique within that ROC.</dd></div>
+      </dl>
+
+      <div class="tables">
+        <details>
+          <summary>Company type codes</summary>
+          <table class="code-table" id="type-table">
+            <caption class="sr-only">Company type codes used in a CIN</caption>
+            <thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </details>
+        <details>
+          <summary>State and ROC codes</summary>
+          <table class="code-table" id="state-table">
+            <caption class="sr-only">State codes used in a CIN and their ROC</caption>
+            <thead><tr><th scope="col">Code</th><th scope="col">State or union territory</th><th scope="col">ROC</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </details>
+        <details>
+          <summary>LLPIN formats</summary>
+          <p class="details-body">
+            An LLP does not get a CIN. It gets a seven-character LLPIN: three letters and four
+            digits. Older numbers are printed with a hyphen, as in <code>AAB-1234</code>; newer
+            ones drop it. Both are accepted here, and the result says which form you pasted.
+          </p>
+        </details>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p>Structure per the MCA CIN format, with state codes from the ROC list and type codes from the MCA ownership codes.</p>
+    <p class="foot-muted">Not affiliated with the Ministry of Corporate Affairs. Always confirm against MCA master data before filing.</p>
+  </div>
+</footer>
+
+</body>
+</html>
