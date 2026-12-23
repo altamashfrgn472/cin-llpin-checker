@@ -143,7 +143,7 @@
 
   function summaryHtml(result, ms) {
     var bits = [];
-    bits.push('<strong>' + result.total + '</strong> ' + (result.total === 1 ? 'entry' : 'entries'));
+    bits.push('<span class="sum-item"><strong>' + result.total + '</strong> ' + (result.total === 1 ? 'entry' : 'entries') + '</span>');
     bits.push('<span class="sum-ok"><strong>' + result.valid + '</strong> valid</span>');
     if (result.invalid) {
       bits.push('<span class="sum-bad"><strong>' + result.invalid + '</strong> invalid</span>');
