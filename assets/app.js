@@ -159,7 +159,7 @@
       bits.push('<span class="sum-bad">' + result.truncated + ' beyond the ' + MAX_ENTRIES + '-entry limit not checked</span>');
     }
     bits.push('<span class="sum-time">checked in ' + (ms < 1 ? 'under 1' : Math.round(ms)) + ' ms</span>');
-    return bits.join('<span class="sum-dot" aria-hidden="true">·</span>');
+    return bits.join(' <span class="sum-dot" aria-hidden="true">·</span> ');
   }
 
   function showEmpty(message) {

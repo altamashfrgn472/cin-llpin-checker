@@ -412,7 +412,7 @@ textarea:focus {
 .sum-dup strong { color: var(--dup); }
 .sum-muted { color: var(--muted); }
 .sum-time { color: var(--muted); font-variant-numeric: tabular-nums; }
-.sum-dot { margin: 0 7px; color: var(--line-strong); }
+.sum-dot { margin: 0 3px; color: var(--line-strong); }
 
 .empty {
   margin-top: 16px;
